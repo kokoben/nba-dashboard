@@ -71,52 +71,60 @@ function Dashboard() {
     setSearchTeamsInput(event.target.value);
   }
 
+  if (teamsIsLoading) {
+    return (
+      <div>Loading...</div>
+    )
+  }
+
+  if (teamsHasError) {
+    return (
+      <div>Unable to contact ESPN. Please try again shortly.</div>
+    )
+  }
+
+  if (!teams || !teams.length) {
+    return (
+      <div>No teams found</div>
+    )
+  }
+
   return (
     <>
-      {teamsIsLoading ? (
-        <div>Loading...</div>
-      ) : teamsHasError ? (
-        <div>Unable to contact ESPN. Please try again shortly.</div>
-      ) : !teams || !teams.length ? (
-        <div>No teams found</div>
-      ) : (
-        <>
-          <div className={styles['search-row']}>
-            <p
-              className={styles['teams-found']}
-              role='status'
-            >
-              {teamsFoundText}
-            </p>
-            <CustomInput
-              aria-label='Search teams'
-              type='search'
-              placeholder='Search teams'
-              onChange={handleChangeInput}
-              value={searchTeamsInput}
-            />
-          </div>
-          <div className={styles['teams-grid']}>
-            {filteredTeams.length === 0
-              ? 'No teams found'
-              : filteredTeams.map((team) => {
-              const apiTeamId: string = getIdFromDisplayName(team.name, teams);
-              return (
-                <Link
-                  key={apiTeamId}
-                  to={`/teams/${apiTeamId}`}
-                >
-                  <img
-                    className={styles['team-logo']}
-                    src={team.logoSrc}
-                    alt={team.name}
-                  />
-                </Link>
-              )
-            })}
-          </div>
-        </>
-      )}
+      <div className={styles['search-row']}>
+        <p
+          className={styles['teams-found']}
+          role='status'
+        >
+          {teamsFoundText}
+        </p>
+        <CustomInput
+          aria-label='Search teams'
+          type='search'
+          placeholder='Search teams'
+          onChange={handleChangeInput}
+          value={searchTeamsInput}
+        />
+      </div>
+      <div className={styles['teams-grid']}>
+        {filteredTeams.length === 0
+          ? 'No teams found'
+          : filteredTeams.map((team) => {
+            const apiTeamId: string = getIdFromDisplayName(team.name, teams);
+            return (
+              <Link
+                key={apiTeamId}
+                to={`/teams/${apiTeamId}`}
+              >
+                <img
+                  className={styles['team-logo']}
+                  src={team.logoSrc}
+                  alt={team.name}
+                />
+              </Link>
+            )
+          })}
+      </div>
     </>
   )
 }
