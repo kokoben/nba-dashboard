@@ -131,44 +131,42 @@ function TeamPage() {
 
   return (
     <>
-      <>
-        <h2>{roster.team === null ? 'Unknown Team' : roster.team.displayName}</h2>
-        <div className={styles['search-row']}>
-          <p
-            className={styles['players-found']}
-            role='status'
-          >
-            {playersFoundText}
-          </p>
-          <CustomInput
-            aria-label='Search players'
-            type='search'
-            placeholder='Search players'
-            onChange={handleChangeInput}
-            value={searchPlayersInput}
-          />
-        </div>
-        <div className={styles['roster-grid']}>
-          {filteredAthletes.length === 0
-            ? 'No players found'
-            : filteredAthletes.map((athlete: Athlete) => {
-            return (
-              <PlayerCard
-                key={athlete.id}
-                athlete={athlete}
-                playerPanelIsExpanded={selectedAthleteId === Number(athlete.id)
-                  && activePanel === 'details'
-                }
-                playerStatsPanelIsExpanded={selectedAthleteId === Number(athlete.id)
-                  && activePanel === 'stats'
-                }
-                viewDetails={() => viewDetails(Number(athlete.id))}
-                viewStats={() => viewStats(Number(athlete.id))}
-              />
-            )
-          })}
-        </div>
-      </>
+      <h2>{roster.team === null ? 'Unknown Team' : roster.team.displayName}</h2>
+      <div className={styles['search-row']}>
+        <p
+          className={styles['players-found']}
+          role='status'
+        >
+          {playersFoundText}
+        </p>
+        <CustomInput
+          aria-label='Search players'
+          type='search'
+          placeholder='Search players'
+          onChange={handleChangeInput}
+          value={searchPlayersInput}
+        />
+      </div>
+      <div className={styles['roster-grid']}>
+        {filteredAthletes.length === 0
+          ? 'No players found'
+          : filteredAthletes.map((athlete: Athlete) => {
+          return (
+            <PlayerCard
+              key={athlete.id}
+              athlete={athlete}
+              playerPanelIsExpanded={selectedAthleteId === Number(athlete.id)
+                && activePanel === 'details'
+              }
+              playerStatsPanelIsExpanded={selectedAthleteId === Number(athlete.id)
+                && activePanel === 'stats'
+              }
+              viewDetails={() => viewDetails(Number(athlete.id))}
+              viewStats={() => viewStats(Number(athlete.id))}
+            />
+          )
+        })}
+      </div>
       {activePanel === 'details' && selectedAthlete &&
         <PlayerPanel
           isOpen={selectedAthleteId !== null}
