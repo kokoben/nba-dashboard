@@ -1,0 +1,7 @@
+.names-list, .filtered-list {
+  list-style: none;
+  padding-inline-start: 0;
+  .edit-btn, .save-btn, .cancel-btn, .delete-btn {
+    margin-left: 8px;
+  }
+}
