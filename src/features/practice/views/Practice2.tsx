@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from '@/features/practice/views/Practice2.module.scss';
 
 type PlayerStat = {
@@ -58,6 +58,7 @@ function Practice2() {
 
   const [editModeData, setEditModeData] = useState<EditModeData | null>(null);
   const [editModeInput, setEditModeInput] = useState<string>('');
+  const [saveData, setSaveData] = useState<EditModeData | null>(null);
 
   // derived state
   const editedPlayerName: string | undefined = editModeData === null ? '' : data.find((d: PlayerData) => {
@@ -66,6 +67,21 @@ function Practice2() {
 
   const title = editModeData === null ? 'Player stats'
     : `${editedPlayerName}'s ${editModeData.column === 'points' ? 'points' : 'rebounds'}`;
+
+  // useEffect
+  useEffect(() => {
+    if (saveData === null) {
+      return;
+    }
+
+    const timerId = setTimeout(() => {
+      setSaveData(null);
+    }, 3000)
+
+    return (() => {
+      clearTimeout(timerId);
+    });
+  }, [saveData]);
 
   // event handlers
   function handleEditCell(data: PlayerData, column: 'points' | 'rebounds') {
@@ -96,6 +112,7 @@ function Practice2() {
       if (d.id !== editModeData.id) {
         return d;
       }
+
       return {
         id: d.id,
         name: d.name,
@@ -108,6 +125,7 @@ function Practice2() {
 
     setData(newData);
     setEditModeInput('');
+    setSaveData(editModeData);
     setEditModeData(null);
   }
 
@@ -184,6 +202,7 @@ function Practice2() {
           }
         </tbody>
       </table>
+      {saveData && <div>Saved...</div>}
     </div>
   )
 }
