@@ -5,6 +5,7 @@ import Dashboard from '@/features/dashboard/views/Dashboard';
 import TeamPage from '@/features/team/views/TeamPage';
 import Practice from '@/features/practice/views/Practice';
 import Practice2 from '@/features/practice/views/Practice2';
+import Practice3 from '@/features/practice/views/Practice3';
 import NotFound from '@/views/NotFound';
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ function App() {
           <Route path='/teams/:teamId/players/:playerId/stats' element={<TeamPage />}/>
           <Route path='/practice' element={<Practice />} />
           <Route path='/practice2' element={<Practice2 />} />
+          <Route path='/practice3'  element={<Practice3 />} />
           <Route path='*' element={<NotFound />} />
         </Route>
       </Routes>
