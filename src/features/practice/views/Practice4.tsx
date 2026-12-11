@@ -91,7 +91,7 @@ export function Practice4() {
         const newD: PlayerData = {
           id: editModeData?.id,
           name: d.name,
-          stats: d.stats,
+          stats: { ...d.stats },
         }
 
         if (editModeData.stat === 'points') {
