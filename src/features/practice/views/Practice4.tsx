@@ -171,6 +171,16 @@ export function Practice4() {
             Save
           </button>}
           {messageData !== null && <div>Saving...</div>}
+          <div>
+            <span>Practice dynamically generating elements</span>
+            {Array.from({ length: 5 }, (_, i) => (
+              <div
+                key={i}
+              >
+                hello {i}
+              </div>
+            ))}
+          </div>
       </div>
     </>
   )
